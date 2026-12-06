@@ -1,0 +1,34 @@
+[size=5][b]Kranes Skip Intro[/b][/size]
+
+Skips the "Press any key" screen in SurrounDead.
+
+[size=4][b]What it does[/b][/size]
+[list]
+[*]When the "Press any key" screen appears, the mod waits a short moment and moves on to the main menu for you (worked in one in-game run).
+[*]Settings in Scripts/config.lua: skipPressAnyKey, delayMs (default 0), debug.
+[/list]
+
+[size=4][b]Requirements[/b][/size]
+[list]
+[*]SurrounDead 0.8.0b
+[*]UE4SS 4.0.0. Stable v3.0.1 crashes on 0.8, and mods built for 0.7.1g crash. Do not run two UE4SS copies.
+[/list]
+
+[size=4][b]Install[/b][/size]
+[list=1]
+[*]Unzip the archive into [i]SurrounDead/Binaries/Win64/ue4ss/Mods/[/i]. You should end up with [i]Mods/SD-KranesSkipIntro/enabled.txt[/i] and a [i]Scripts[/i] folder next to it.
+[*]Optional, to skip the Unreal Engine intro video too: delete [i]SurrounDead/Content/Movies/UE5 Intro.mp4[/i].
+[*]Start the game.
+[/list]
+
+[size=4][b]Uninstall[/b][/size]
+Delete the SD-KranesSkipIntro folder. To restore a deleted intro video, run Verify integrity of game files in Steam. A game update may also restore it.
+
+[size=4][b]Tested[/b][/size]
+[list]
+[*]Linux (Proton), game 0.8.0b: the mod worked in game in one run, also with the intro video deleted.
+[*]Not tested on Windows.
+[/list]
+
+[size=4][b]Source and license[/b][/size]
+Open source (MIT): https://github.com/LeeKrane/SD-KranesSkipIntro
