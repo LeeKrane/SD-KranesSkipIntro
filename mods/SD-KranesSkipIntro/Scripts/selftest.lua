@@ -79,4 +79,21 @@ assert(calls(r) == "broadcast,remove")
 local shipped = skip.normalize(dofile("config.lua"))
 for k, v in pairs(D) do assert(shipped[k] == v, "config.lua " .. k) end
 
+do
+    assert(require("config").debug == false, "debug off by default")
+    local log = require("log")
+    local out, realPrint = {}, print
+    print = function(s) out[#out + 1] = s end
+    log.debug("hidden")
+    log.verbose = true
+    log.debug("shown")
+    log.info("info")
+    log.verbose = false
+    print = realPrint
+    local all = table.concat(out)
+    assert(not all:find("hidden", 1, true), "debug quiet when off")
+    assert(all:find("[SD-KranesSkipIntro] debug: shown", 1, true), "debug printed when on")
+    assert(all:find("[SD-KranesSkipIntro] info", 1, true), "info printed")
+end
+
 print("selftest ok")

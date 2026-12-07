@@ -26,7 +26,7 @@ Deleting `enabled.txt` turns the mod off. To restore the video, use Steam, right
 |---|---|---|
 | `skipPressAnyKey` | `true` | Skip the "Press any key" screen |
 | `delayMs` | `0` | Wait in milliseconds after the screen appears before skipping. Worked in one in-game run; raise it if the skip ever fails |
-| `debug` | `false` | Log what the mod does |
+| `debug` | `false` | Log every step to `UE4SS.log` with the prefix `[SD-KranesSkipIntro] debug:`. Turn on only when reporting a problem. |
 
 ## Status
 

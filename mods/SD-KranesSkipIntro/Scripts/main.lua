@@ -1,20 +1,19 @@
-local TAG = "[SD-KranesSkipIntro] "
+local log = require("log")
 local scriptDir = (debug.getinfo(1, "S").source:gsub("^@", "")):match("^(.*[/\\])") or ""
 local skip = assert(loadfile(scriptDir .. "skip.lua"))()
 
-local function log(m) print(TAG .. m .. "\n") end
-
 local ok, res = pcall(function() return assert(loadfile(scriptDir .. "config.lua"))() end)
-if not ok then log("config error: " .. tostring(res)) end
+if not ok then log.info("config error: " .. tostring(res)) end
 local cfg = skip.normalize(ok and res or {})
+log.verbose = cfg.debug
 
 local controller = skip.new(cfg, {
-    log = log,
+    log = log.info,
     delay = function(ms, fn) ExecuteWithDelay(ms, function() ExecuteInGameThread(fn) end) end,
     isValid = function(w)
         if not w:IsValid() then return false end
         local pok, v = pcall(function() return w:IsInViewport() end)
-        if cfg.debug then log("IsInViewport ok=" .. tostring(pok) .. " value=" .. tostring(v)) end
+        log.debug("IsInViewport ok=" .. tostring(pok) .. " value=" .. tostring(v))
         return not pok or v ~= false
     end,
     broadcast = function(w) w.EventKeyDown:Broadcast() end,
@@ -27,5 +26,5 @@ if cfg.skipPressAnyKey then
     end)
 end
 
-log("loaded")
-if cfg.debug then log("delayMs=" .. cfg.delayMs) end
+log.info("loaded" .. (log.verbose and ", debug logging on" or ""))
+log.debug("delayMs=" .. cfg.delayMs)
