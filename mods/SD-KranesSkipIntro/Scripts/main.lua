@@ -7,9 +7,12 @@ if not ok then log.info("config error: " .. tostring(res)) end
 local cfg = skip.normalize(ok and res or {})
 log.verbose = cfg.debug
 
+local delayed = {}
+local function runDelayed() local fn = table.remove(delayed, 1); if fn then fn() end end
+
 local controller = skip.new(cfg, {
     log = log.info,
-    delay = function(ms, fn) ExecuteWithDelay(ms, function() ExecuteInGameThread(fn) end) end,
+    delay = function(ms, fn) delayed[#delayed + 1] = fn; ExecuteInGameThreadWithDelay(ms, runDelayed) end,
     isValid = function(w)
         if not w:IsValid() then return false end
         local pok, v = pcall(function() return w:IsInViewport() end)
